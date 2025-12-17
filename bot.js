@@ -1,7 +1,13 @@
 const fs = require('fs');
 const path = require('path');
 const { Client, GatewayIntentBits, Collection, Partials } = require('discord.js');
-const config = require('./config.json');
+const config = {
+  token: process.env.DISCORD_TOKEN,
+  canalOrigenID: process.env.CANAL_ORIGEN_ID,
+  canalDestinoID: process.env.CANAL_DESTINO_ID,
+  canalModeracionID: process.env.CANAL_MODERACION_ID
+};
+
 
 const client = new Client({
   intents: [
